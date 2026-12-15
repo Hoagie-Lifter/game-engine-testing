@@ -1,17 +1,22 @@
 #pragma once
 
+#include <SDL.h>
+
 class Game
 {
-	private:
+private:
+	bool isRunning;
+	SDL_Window* window;
+	SDL_Renderer* renderer;
 	
-	public:
-		Game();
-		~Game();
+public:
+	Game();
+	~Game();
 		
-		void initialize();
-		void run();
-		void processInput();
-		void update();
-		void render();
-		void destroy();
+	void initialize();
+	void run();
+	void processInput();
+	void update();
+	void render();	
+	void destroy();
 };

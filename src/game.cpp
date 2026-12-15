@@ -4,6 +4,7 @@
 
 Game::Game()
 {
+	isRunning = false;
 	std::cout << "Constructor called\n";
 }
 
@@ -20,7 +21,7 @@ void Game::initialize()
 		return;
 	}
 	
-	SDL_Window* window = SDL_CreateWindow(
+	window = SDL_CreateWindow(
 		NULL,
 		SDL_WINDOWPOS_CENTERED,
 		SDL_WINDOWPOS_CENTERED,
@@ -34,22 +35,47 @@ void Game::initialize()
 		return;
 	}
 	
-	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, 0);
+	renderer = SDL_CreateRenderer(window, -1, 0);
 	if (!renderer)
 	{
 		std::cerr << "SDL Renderer could not be created" << std::endl;
 		return;
 	}
+	
+	isRunning = true;
 }
 
 void Game::run()
 {
-	
+	while (isRunning)
+	{
+		processInput();
+		update();
+		render();
+	}
 }
 
 void Game::processInput()
 {
-	
+	SDL_Event sdlEvent;
+	SDL_PollEvent(&sdlEvent);
+	while (SDL_PollEvent(&sdlEvent))
+	{	
+		switch (sdlEvent.type)
+		{
+			case SDL_QUIT:
+				isRunning = false;
+				break;
+			
+			case SDL_KEYDOWN:
+				if (sdlEvent.key.keysym.sym == SDLK_ESCAPE)
+				{
+					isRunning = false;
+				}
+				
+				break;
+		}
+	}	
 }
 
 void Game::update()
@@ -64,5 +90,7 @@ void Game::render()
 
 void Game::destroy()
 {
-	
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
+	SDL_Quit();
 }
