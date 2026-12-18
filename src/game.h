@@ -14,6 +14,7 @@ public:
 	~Game();
 	
 	void initialize();
+	void setup();
 	void run();
 	void processInput();
 	void update();

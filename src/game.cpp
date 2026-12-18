@@ -46,13 +46,20 @@ void Game::initialize()
 		std::cerr << "SDL Renderer could not be created" << std::endl;
 		return;
 	}
-	SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN);
+	SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
 	
 	isRunning = true;
 }
 
+void Game::setup()
+{
+	// TODO: initialize...
+}
+
 void Game::run()
 {
+	setup();
+	
 	while (isRunning)
 	{
 		processInput();
@@ -64,7 +71,7 @@ void Game::run()
 void Game::processInput()
 {
 	SDL_Event sdlEvent;
-	SDL_PollEvent(&sdlEvent);
+	//SDL_PollEvent(&sdlEvent);
 	while (SDL_PollEvent(&sdlEvent))
 	{	
 		switch (sdlEvent.type)
@@ -91,11 +98,15 @@ void Game::update()
 
 void Game::render()
 {
-	SDL_SetRenderDrawColor(renderer, 255, 0, 0, 255);
+	SDL_SetRenderDrawColor(renderer, 21, 21, 21, 255);
 	
 	SDL_RenderClear(renderer);
 	
 	// TODO: render all game objects
+	
+	SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+	SDL_Rect player = {10, 10, 20, 20};
+	SDL_RenderFillRect(renderer, &player);
 	
 	SDL_RenderPresent(renderer);
 }
