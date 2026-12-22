@@ -66,6 +66,11 @@ void Game::setup()
 
 void Game::update()
 {
+	while (!SDL_TICKS_PASSED(SDL_GetTicks(), millisecsPreviousFrame + MILLISECS_PER_FRAME));
+	
+	// store current frame time
+	millisecsPreviousFrame = SDL_GetTicks();
+	
 	playerPosition.x += playerVelocity.x;
 	playerPosition.y += playerVelocity.y;
 }
