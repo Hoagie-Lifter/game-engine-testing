@@ -1,6 +1,7 @@
 #include "game.h"
 #include <SDL.h>
 #include <SDL_image.h>
+#include <glm/glm.hpp>
 #include <iostream>
 
 Game::Game()
@@ -52,9 +53,21 @@ void Game::initialize()
 	isRunning = true;
 }
 
+glm::vec2 playerPosition;
+glm::vec2 playerVelocity;
+
 void Game::setup()
 {
 	// TODO: initialize...
+	
+	playerPosition = glm::vec2(10.0, 20.0);
+	playerVelocity = glm::vec2(0.5, 0.0);
+}
+
+void Game::update()
+{
+	playerPosition.x += playerVelocity.x;
+	playerPosition.y += playerVelocity.y;
 }
 
 void Game::run()
@@ -92,11 +105,6 @@ void Game::processInput()
 	}	
 }
 
-void Game::update()
-{
-	
-}
-
 void Game::render()
 {
 	SDL_SetRenderDrawColor(renderer, 21, 21, 21, 255);
@@ -106,8 +114,13 @@ void Game::render()
 	SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
 	SDL_FreeSurface(surface);
 	
-	SDL_Rect dstRect = {10, 10, 32, 32};
-	SDL_RenderCopy(renderer, texture, NULL, &dstRect);
+	SDL_Rect destRect = {
+		static_cast<int>(playerPosition.x),
+		static_cast<int>(playerPosition.y),
+		32,
+		32
+	};
+	SDL_RenderCopy(renderer, texture, NULL, &destRect);
 	SDL_DestroyTexture(texture);
 	
 	SDL_RenderPresent(renderer);
