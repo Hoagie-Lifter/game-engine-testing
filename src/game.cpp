@@ -61,18 +61,26 @@ void Game::setup()
 	// TODO: initialize...
 	
 	playerPosition = glm::vec2(10.0, 20.0);
-	playerVelocity = glm::vec2(0.5, 0.0);
+	playerVelocity = glm::vec2(10.0, 5.0);
 }
 
 void Game::update()
 {
-	while (!SDL_TICKS_PASSED(SDL_GetTicks(), millisecsPreviousFrame + MILLISECS_PER_FRAME));
+	int timeToWait = MILLISECS_PER_FRAME - (SDL_GetTicks() - millisecsPreviousFrame);
 	
-	// store current frame time
+	if (timeToWait > 0 && timeToWait <= MILLISECS_PER_FRAME)
+	{
+		SDL_Delay(timeToWait);
+	}
+	
+	// difference in teicks from previous frame converted to seconds
+	double deltaTime = (SDL_GetTicks() - millisecsPreviousFrame) / 1000.0;
+	
+	// update previous frametime
 	millisecsPreviousFrame = SDL_GetTicks();
 	
-	playerPosition.x += playerVelocity.x;
-	playerPosition.y += playerVelocity.y;
+	playerPosition.x += playerVelocity.x * deltaTime;
+	playerPosition.y += playerVelocity.y * deltaTime;
 }
 
 void Game::run()
