@@ -4,9 +4,9 @@ int main(int argc, char* argv[])
 {
 	Game game;
 	
-	game.initialize();
-	game.run();
-	game.destroy();
+	game.Initialize();
+	game.Run();
+	game.Destroy();
 	
     return 0;
 }

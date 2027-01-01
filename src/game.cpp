@@ -1,4 +1,5 @@
 #include "game.h"
+#include "logger.h"
 #include <SDL.h>
 #include <SDL_image.h>
 #include <glm/glm.hpp>
@@ -7,19 +8,19 @@
 Game::Game()
 {
 	isRunning = false;
-	std::cout << "Constructor called\n";
+	Logger::Log("Constructor called.");
 }
 
 Game::~Game()
 {
-	std::cout << "Destructor called\n";
+	Logger::Log("Destructor called.");
 }
 
-void Game::initialize()
+void Game::Initialize()
 {
 	if (SDL_Init(SDL_INIT_EVERYTHING) != 0)
 	{
-		std::cerr << "SDL could not initialize." << std::endl;
+		Logger::Err("SDL could not initialize.");
 		return;
 	}
 	
@@ -38,14 +39,14 @@ void Game::initialize()
 	);
 	if (!window)
 	{
-		std::cerr << "SDL Window could not be created" << std::endl;
+		Logger::Err("SDL Window could not be created");
 		return;
 	}
 	
 	renderer = SDL_CreateRenderer(window, -1, 0);
 	if (!renderer)
 	{
-		std::cerr << "SDL Renderer could not be created" << std::endl;
+		Logger::Err("SDL Renderer could not be created");
 		return;
 	}
 	SDL_SetWindowFullscreen(window, SDL_WINDOW_FULLSCREEN_DESKTOP);
@@ -56,15 +57,15 @@ void Game::initialize()
 glm::vec2 playerPosition;
 glm::vec2 playerVelocity;
 
-void Game::setup()
+void Game::Setup()
 {
 	// TODO: initialize...
 	
 	playerPosition = glm::vec2(10.0, 20.0);
-	playerVelocity = glm::vec2(10.0, 5.0);
+	playerVelocity = glm::vec2(100.0, 0.0);
 }
 
-void Game::update()
+void Game::Update()
 {
 	int timeToWait = MILLISECS_PER_FRAME - (SDL_GetTicks() - millisecsPreviousFrame);
 	
@@ -83,19 +84,19 @@ void Game::update()
 	playerPosition.y += playerVelocity.y * deltaTime;
 }
 
-void Game::run()
+void Game::Run()
 {
-	setup();
+	Setup();
 	
 	while (isRunning)
 	{
-		processInput();
-		update();
-		render();
+		ProcessInput();
+		Update();
+		Render();
 	}
 }
 
-void Game::processInput()
+void Game::ProcessInput()
 {
 	SDL_Event sdlEvent;
 	//SDL_PollEvent(&sdlEvent);
@@ -118,7 +119,7 @@ void Game::processInput()
 	}	
 }
 
-void Game::render()
+void Game::Render()
 {
 	SDL_SetRenderDrawColor(renderer, 21, 21, 21, 255);
 	SDL_RenderClear(renderer);
@@ -139,7 +140,7 @@ void Game::render()
 	SDL_RenderPresent(renderer);
 }
 
-void Game::destroy()
+void Game::Destroy()
 {
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
